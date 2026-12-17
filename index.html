@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="description" content="SolidGeoGen: Advancing Multimodal Solid-Geometry and Spatial Reasoning through Verifiable Symbolic Generation. Featuring S²Bench, S²Train, and the VISTA training framework.">
+  <meta name="keywords" content="SolidGeoGen, S2Bench, S2Train, VISTA, Solid Geometry, Spatial Reasoning, Symbolic Generation, MLLMs, ICLR 2027">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SolidGeoGen: Advancing Multimodal Solid-Geometry and Spatial Reasoning through Verifiable Symbolic Generation</title>
+
+  <link rel="icon" href="./static/images/model_logos/logo.png">
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/solidgeogen.css">
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script defer src="./static/js/site.js"></script>
+</head>
+<body>
+  <!-- Sticky Navigation Bar -->
+  <nav class="navbar" role="navigation" aria-label="main navigation">
+    <div class="container is-max-desktop">
+      <div class="navbar-brand">
+        <a class="navbar-item nav-brand-title" href="#top">
+          <img src="./static/images/model_logos/logo.png" alt="SolidGeoGen Logo" class="nav-brand-logo">
+          <span class="sc">SolidGeoGen</span>
+        </a>
+        <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="mainNav">
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </a>
+      </div>
+      <div id="mainNav" class="navbar-menu">
+        <div class="navbar-end">
+          <a class="navbar-item" href="#abstract">Abstract</a>
+          <a class="navbar-item" href="#framework">SolidGeoGen</a>
+          <a class="navbar-item" href="#dataset">S²Bench &amp; S²Train</a>
+          <a class="navbar-item" href="#vista">VISTA</a>
+          <a class="navbar-item" href="#leaderboard">Leaderboard</a>
+          <a class="navbar-item" href="#results">Results</a>
+          <a class="navbar-item" href="#cases">Cases</a>
+          <a class="navbar-item" href="#bibtex">BibTeX</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero paper-hero" id="top">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-1 publication-title">
+              <img src="./static/images/model_logos/logo.png" alt="SolidGeoGen Logo" class="title-logo">
+              <span class="sc">SolidGeoGen</span>: Advancing Multimodal Solid-Geometry and Spatial Reasoning through Verifiable Symbolic Generation
+            </h1>
+
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">
+                <a href="https://eternal8080.github.io/wangpeijie.github.io/" target="_blank" rel="noopener noreferrer">Peijie Wang</a><sup><span class="affiliation affil-1">1</span>,<span class="affiliation affil-2">2</span></sup>,
+              </span>
+              <span class="author-block">
+                <a href="https://mingliangzhang2018.github.io/" target="_blank" rel="noopener noreferrer">Ming-Liang Zhang</a><sup><span class="affiliation affil-3">3</span></sup>,
+              </span>
+              <span class="author-block">
+                <a href="https://scholar.google.com/citations?hl=en&user=vUExRS0AAAAJ" target="_blank" rel="noopener noreferrer">Yingyao Wang</a><sup><span class="affiliation affil-3">3</span></sup>,
+              </span>
+              <span class="author-block">
+                <a href="https://github.com/JunC3927" target="_blank" rel="noopener noreferrer">Jun Cao</a><sup><span class="affiliation affil-4">4</span></sup>,
+              </span>
+              <span class="author-block">
+                <a href="https://zzli2022.github.io/" target="_blank" rel="noopener noreferrer">Zhong-Zhi Li</a><sup><span class="affiliation affil-1">1</span>,<span class="affiliation affil-2">2</span></sup>,
+              </span>
+              <br>
+              <span class="author-block">
+                <span class="author-plain">Pi Bu</span><sup><span class="affiliation affil-3">3</span></sup>,
+              </span>
+              <span class="author-block">
+                <a href="https://scholar.google.com/citations?user=OxL7P9cAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Hongda Sun</a><sup><span class="affiliation affil-3">3</span></sup>,
+              </span>
+              <span class="author-block">
+                <a href="https://houwenpeng.com/" target="_blank" rel="noopener noreferrer">Houwen Peng</a><sup><span class="affiliation affil-5">5</span></sup>,
+              </span>
+              <span class="author-block">
+                <a href="https://nlpr.ia.ac.cn/pal/People/YinFei.html" target="_blank" rel="noopener noreferrer">Fei Yin</a><sup><span class="affiliation affil-1">1</span>,<span class="affiliation affil-2">2</span></sup>,
+              </span>
+              <span class="author-block">
+                <a href="https://www.nlpr.ia.ac.cn/liucl/" target="_blank" rel="noopener noreferrer">Cheng-Lin Liu</a><sup><span class="affiliation affil-1">1</span>,<span class="affiliation affil-2">2</span>,&dagger;</sup>
+              </span>
+            </div>
+
+            <div class="is-size-5 publication-institutions">
+              <span><span class="affiliation affil-1">1</span> MAIS, Institute of Automation of Chinese Academy of Sciences</span><br>
+              <span><span class="affiliation affil-2">2</span> School of Artificial Intelligence, University of Chinese Academy of Sciences</span><br>
+              <span><span class="affiliation affil-3">3</span> Alibaba Group</span> &nbsp;&middot;&nbsp;
+              <span><span class="affiliation affil-4">4</span> Central South University</span> &nbsp;&middot;&nbsp;
+              <span><span class="affiliation affil-5">5</span> Tencent</span><br>
+              <span style="font-size: 0.9rem; color: #6b7280;"><sup>&dagger;</sup>Corresponding author</span><br>
+              <span class="paper-badge">
+                <i class="fas fa-cube"></i> ICLR 2027
+              </span>
+            </div>
+
+            <div class="publication-links">
+              <span class="link-block">
+                <a href="#bibtex" class="external-link button is-normal is-rounded is-dark is-coming-soon">
+                  <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                  <span>Paper</span>
+                  <span class="soon-tag">Soon</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="#bibtex" class="external-link button is-normal is-rounded is-dark is-coming-soon">
+                  <span class="icon"><i class="ai ai-arxiv"></i></span>
+                  <span>arXiv</span>
+                  <span class="soon-tag">Soon</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="#framework" class="external-link button is-normal is-rounded is-dark is-coming-soon">
+                  <span class="icon"><i class="fab fa-github"></i></span>
+                  <span>Code</span>
+                  <span class="soon-tag">Soon</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="#dataset" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="far fa-images"></i></span>
+                  <span>Dataset</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="#vista" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-cubes"></i></span>
+                  <span>Models</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="#leaderboard" class="external-link button is-normal is-rounded is-accent">
+                  <span class="icon"><i class="fas fa-trophy"></i></span>
+                  <span>Leaderboard</span>
+                </a>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Teaser Figure -->
+  <section class="teaser">
+    <div class="container is-max-desktop">
+      <div class="content has-text-centered">
+        <div style="max-width: 92%; margin: 0 auto;">
+          <img
+            src="./static/images/fig1_paradigms.png"
+            alt="Solid-geometry data generation paradigms"
+            data-caption="Figure 1. Solid-geometry data generation paradigms. SolidGeoGen combines formal representations, theorem-driven reasoning, and 3D rendering to produce diverse, aligned, and verifiable data."
+            class="hero-figure bordered-figure zoomable-img"
+          />
+          <p class="figure-caption">
+            <b>Figure 1.</b> Solid-geometry data generation paradigms. Unlike rigid template generators or hallucination-prone LLM synthesis, <span class="sc"><b>SolidGeoGen</b></span> combines a formal 3D geometry language, an executable theorem engine, and synchronized rendering to produce diverse, aligned, and step-verifiable multimodal data.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Abstract -->
+  <section class="section" id="abstract">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3 has-text-centered section-heading">Abstract</h2>
+          <div class="content has-text-justified">
+            <p>
+              Solid geometry requires multimodal large language models (MLLMs) to jointly interpret 3D structures and perform mathematical and spatial reasoning, yet high-quality data with aligned diagrams and verifiable solutions remains scarce. Existing data-generation methods focus primarily on plane geometry, while solid-geometry problem generation remains limited in both diversity and reliability.
+            </p>
+            <p>
+              We present <b class="sc">SolidGeoGen</b>, a theorem-driven symbolic framework for generating diverse solid-geometry problems with aligned diagrams, formal representations, and verifiable reasoning traces. Building on <span class="sc">SolidGeoGen</span>, we construct <b class="sc">S²Bench</b>, a <b>S</b>olid-<b>S</b>patial <b>Bench</b>mark comprising <b>2,000</b> problems across ten solid-geometry and spatial-reasoning tasks, and <b class="sc">S²Train</b>, a training corpus containing <b>10,000</b> examples. Leveraging <span class="sc">S²Train</span>, we propose <b class="sc">VISTA</b>, a <b>V</b>isual-structure-<b>I</b>nformed and <b>S</b>ymbolic-<b>T</b>race-<b>A</b>ssisted training framework.
+            </p>
+            <p>
+              Extensive evaluation highlights the difficulty of <span class="sc">S²Bench</span>: all evaluated open-source MLLMs achieve below <b>30%</b> average accuracy, while even the strongest proprietary model reaches only <b>67.2%</b>. <span class="sc">VISTA</span> raises average accuracy from <b>14.0% → 42.4%</b> at 9B and from <b>19.4% → 50.9%</b> at 27B, while achieving consistent gains across seven external multimodal math and real-world spatial intelligence benchmarks.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Highlights -->
+  <section class="section light-section" id="highlights">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered section-heading">Highlights</h2>
+      <div class="columns is-multiline">
+        <div class="column is-3-desktop is-6-tablet">
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-drafting-compass"></i></div>
+            <h3 class="title is-5">Formal 3D Foundation</h3>
+            <p><b>472 GDL symbols</b> (50 entity predicates, 100 relation predicates, 322 attributes) and <b>680 executable theorem families</b> (722 branches) — over 10× the scale of prior solid-geometry formal libraries.</p>
+          </div>
+        </div>
+        <div class="column is-3-desktop is-6-tablet">
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-check-double"></i></div>
+            <h3 class="title is-5">Verifiable Generation</h3>
+            <p><b>558 generation schemas</b> synthesize aligned questions, 3D diagrams, formal conditions, and proof traces on CPU (0.133 s/instance), certified by <b>100%</b> formal replay &amp; independent recomputation.</p>
+          </div>
+        </div>
+        <div class="column is-3-desktop is-6-tablet">
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-cubes"></i></div>
+            <h3 class="title is-5">S²Bench &amp; S²Train</h3>
+            <p><b>2,000</b> challenging evaluation problems and <b>10,000</b> training instances spanning 10 solid-geometry and 3D spatial reasoning tasks, with zero symmetry-normalized train–test overlap.</p>
+          </div>
+        </div>
+        <div class="column is-3-desktop is-6-tablet">
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-brain"></i></div>
+            <h3 class="title is-5">VISTA Training</h3>
+            <p>Privileged visual-structure &amp; symbolic-trace hints guide hint-free SFT + RLVR, boosting Qwen3.5-27B by <b>+31.5pp</b> on S²Bench and <b>+14.6pp</b> on real-world MindCube.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SolidGeoGen Framework Section -->
+  <section class="section" id="framework">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered section-heading"><span class="sc">SolidGeoGen</span>: Verifiable Symbolic Generation</h2>
+      <p class="section-intro has-text-centered">
+        Unlike pipelines that independently synthesize text, diagrams, and solutions, <span class="sc">SolidGeoGen</span> instantiates all modalities from shared geometric parameters <i>&theta;</i> &rarr; (&#x1D49E;, <i>&rho;</i>), making cross-modal alignment and theorem soundness explicit constraints of generation.
+      </p>
+
+      <figure class="paper-figure-card">
+        <img
+          src="./static/images/fig2_framework.png"
+          alt="Overview of SolidGeoGen framework"
+          data-caption="Figure 2. Overview of the SolidGeoGen framework: (1) Solid-geometry formal system & executable theorem library, (2) Structured generation, (3) Symbolic replay & verification, and (4) Aligned multimodal outputs."
+          class="content-figure bordered-figure zoomable-img"
+        >
+        <figcaption class="embedded-caption">
+          <b>Figure 2.</b> Overview of the <span class="sc">SolidGeoGen</span> framework. Built on a solid-geometry formal system (472 GDL symbols, 680 theorem families) and 558 generation schemas, <span class="sc">SolidGeoGen</span> performs geometric structure instantiation, theorem-driven symbolic reasoning, synchronized rendering, and symbolic replay validation.
+        </figcaption>
+      </figure>
+
+      <div class="columns is-multiline section-top-gap">
+        <div class="column is-4-desktop is-12-tablet">
+          <div class="feature-card">
+            <span class="pillar-step-badge">Stage 1</span>
+            <h3 class="title is-5">Solid-Geometry Formal System</h3>
+            <p>A typed geometry description language (GDL) encodes construction constraints, textual givens, and image-grounded facts alongside an executable theorem library covering Euclidean metrics, cross-sections, composite solids, folding/unfolding, and spatial task interfaces.</p>
+            <div class="stat-pill-row">
+              <span class="stat-pill">472 GDL Symbols</span>
+              <span class="stat-pill">680 Theorem Families</span>
+              <span class="stat-pill">722 Branches</span>
+            </div>
+          </div>
+        </div>
+        <div class="column is-4-desktop is-12-tablet">
+          <div class="feature-card">
+            <span class="pillar-step-badge">Stage 2</span>
+            <h3 class="title is-5">Structured Generation</h3>
+            <p>Schemas sample admissible 3D parameters <i>&theta;</i> &isin; &Theta;<sub><i>G</i></sub> to jointly build formal conditions &#x1D49E; and rendering specifications <i>&rho;</i>. Controlled text realization and 3D projection preserve ticks, colors, planes, and occlusion cues identically across modalities.</p>
+            <div class="stat-pill-row">
+              <span class="stat-pill">558 Schemas</span>
+              <span class="stat-pill">0.133 s / Instance (CPU)</span>
+              <span class="stat-pill">EN / CN Realization</span>
+            </div>
+          </div>
+        </div>
+        <div class="column is-4-desktop is-12-tablet">
+          <div class="feature-card">
+            <span class="pillar-step-badge">Stage 3</span>
+            <h3 class="title is-5">Symbolic Replay &amp; Validation</h3>
+            <p>Every candidate trace is replayed step-by-step in the symbolic solver without access to the candidate answer, paired with standalone recomputation checks and symmetry-aware canonical decontamination against <span class="sc">S²Bench</span>.</p>
+            <div class="stat-pill-row">
+              <span class="stat-pill">2,000 / 2,000 Replay</span>
+              <span class="stat-pill">2,000 / 2,000 Recomp.</span>
+              <span class="stat-pill">0 Train–Test Overlap</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Table 1: Framework Comparison -->
+      <div class="table-card section-top-gap">
+        <div class="table-scroll">
+          <table class="academic-table">
+            <thead>
+              <tr>
+                <th class="text-left">Method</th>
+                <th>Domain</th>
+                <th>Level</th>
+                <th>Paradigm</th>
+                <th>SG Formal Lang.</th>
+                <th>Theorem Engine</th>
+                <th>SG Diagram</th>
+                <th>Verified Steps</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="text-left">GeomVerse / AutoGeo / MAVIS</td>
+                <td>PG</td>
+                <td><span class="level-pill level-k">K</span></td>
+                <td>Template-based</td>
+                <td><span class="xmark">&#10007;</span></td>
+                <td><span class="xmark">&#10007;</span></td>
+                <td><span class="xmark">&#10007;</span></td>
+                <td><span class="xmark">&#10007;</span></td>
+              </tr>
+              <tr>
+                <td class="text-left">GeoGPT4V / MagicGeo / Socratic-Geo</td>
+                <td>PG</td>
+                <td><span class="level-pill level-k">K</span></td>
+                <td>LLM-assisted</td>
+                <td><span class="xmark">&#10007;</span></td>
+                <td><span class="xmark">&#10007;</span></td>
+                <td><span class="xmark">&#10007;</span></td>
+                <td><span class="xmark">&#10007;</span></td>
+              </tr>
+              <tr>
+                <td class="text-left">GeoGen / GeoFM / NeSyGeo</td>
+                <td>PG</td>
+                <td><span class="level-pill level-k">K</span></td>
+                <td>Formal / Symbolic</td>
+                <td><span class="xmark">&#10007;</span></td>
+                <td><span class="cmark">&#10003;</span></td>
+                <td><span class="xmark">&#10007;</span></td>
+                <td><span class="cmark">&#10003;</span></td>
+              </tr>
+              <tr>
+                <td class="text-left">GeoCode / TrustGeoGen</td>
+                <td>PG</td>
+                <td><span class="level-pill level-k">K</span><span class="level-pill level-c">C</span></td>
+                <td>Formal / Symbolic</td>
+                <td><span class="xmark">&#10007;</span></td>
+                <td><span class="cmark">&#10003;</span></td>
+                <td><span class="xmark">&#10007;</span></td>
+                <td><span class="cmark">&#10003;</span></td>
+              </tr>
+              <tr>
+                <td class="text-left">DynaSolidGeo</td>
+                <td>SG</td>
+                <td><span class="level-pill level-k">K</span><span class="level-pill level-c">C</span></td>
+                <td>Template-based</td>
+                <td><span class="xmark">&#10007;</span></td>
+                <td><span class="xmark">&#10007;</span></td>
+                <td><span class="cmark">&#10003;</span></td>
+                <td><span class="xmark">&#10007;</span></td>
+              </tr>
+              <tr class="ours-row">
+                <td class="text-left"><span class="sc">SolidGeoGen</span> (Ours)</td>
+                <td><b>SG</b></td>
+                <td><span class="level-pill level-k">K</span><span class="level-pill level-c">C</span></td>
+                <td><b>Formal / Symbolic</b></td>
+                <td><span class="cmark">&#10003;</span></td>
+                <td><span class="cmark">&#10003;</span></td>
+                <td><span class="cmark">&#10003;</span></td>
+                <td><span class="cmark">&#10003;</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="embedded-caption">
+          <b>Table 1.</b> Comparison of geometry data-generation frameworks. PG/SG: plane/solid geometry; <span class="level-pill level-k">K</span> = K-12, <span class="level-pill level-c">C</span> = Competition. <span class="sc">SolidGeoGen</span> is the first theorem-driven symbolic generation framework supporting solid-geometry formal languages, 3D diagram rendering, and step-verified derivations.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dataset Section: S2Bench & S2Train -->
+  <section class="section light-section" id="dataset">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered section-heading"><span class="sc">S²Bench</span> &amp; <span class="sc">S²Train</span></h2>
+      <p class="section-intro has-text-centered">
+        Using validated symbolic instances, we build <b class="sc">S²Bench</b> (2,000 balanced problems across 10 task categories; 189 schemas, 76 theorem families, 125 theorem sequences) and <b class="sc">S²Train</b> (10,000 training examples spanning 402 schemas, 418 theorem families, and 359 sequences). Models receive only the original question and diagram at evaluation time.
+      </p>
+
+      <figure class="paper-figure-card">
+        <img
+          src="./static/images/fig3_dataset_overview.png"
+          alt="Overview of S2Bench and S2Train"
+          data-caption="Figure 3. Overview of SolidGeoGen datasets: (a) representative samples across ten task categories, (b) symbolic knowledge and dataset statistics, and (c) benchmark reasoning-trace lengths."
+          class="content-figure bordered-figure zoomable-img"
+        >
+        <figcaption class="embedded-caption">
+          <b>Figure 3.</b> Overview of <span class="sc">S²Bench</span> and <span class="sc">S²Train</span>: (a) representative examples across all ten task categories, (b) GDL knowledge composition and dataset scale (100% solver-validated, 99.8% unique diagrams, 85.5% free-response), and (c) mean reasoning-trace step lengths per category.
+        </figcaption>
+      </figure>
+
+      <!-- Interactive 10-Task Explorer -->
+      <div class="section-top-gap">
+        <h3 class="title is-4 has-text-centered" style="margin-bottom: 0.5rem;">Interactive <span class="sc">S²Bench</span> Task Explorer</h3>
+        <p class="has-text-centered" style="color: #6b7280; font-size: 0.92rem; margin-bottom: 1.25rem;">
+          Click any of the ten task categories below to inspect a representative problem, diagram, structured visual/reasoning annotations, and verified reference answer (click the figure to zoom).
+        </p>
+
+        <div class="task-grid" style="margin-bottom: 1.4rem;">
+          <button type="button" class="task-mini-card is-active" data-carousel-target="bench-carousel" data-slide-index="0">
+            <div class="task-code"><span>01 · SGMR</span><span class="task-num">200</span></div>
+            <div class="task-name">Solid-Geometry Metric Reasoning</div>
+          </button>
+          <button type="button" class="task-mini-card" data-carousel-target="bench-carousel" data-slide-index="1">
+            <div class="task-code"><span>02 · VC</span><span class="task-num">200</span></div>
+            <div class="task-name">Voxel Counting</div>
+          </button>
+          <button type="button" class="task-mini-card" data-carousel-target="bench-carousel" data-slide-index="2">
+            <div class="task-code"><span>03 · DROT</span><span class="task-num">200</span></div>
+            <div class="task-name">Dice-Rolling Orientation Tracking</div>
+          </button>
+          <button type="button" class="task-mini-card" data-carousel-target="bench-carousel" data-slide-index="3">
+            <div class="task-code"><span>04 · FGVGR</span><span class="task-num">200</span></div>
+            <div class="task-name">Fine-Grained Visual-Geometric Reasoning</div>
+          </button>
+          <button type="button" class="task-mini-card" data-carousel-target="bench-carousel" data-slide-index="4">
+            <div class="task-code"><span>05 · NFMC</span><span class="task-num">200</span></div>
+            <div class="task-name">Net Folding &amp; Marker Correspondence</div>
+          </button>
+          <button type="button" class="task-mini-card" data-carousel-target="bench-carousel" data-slide-index="5">
+            <div class="task-code"><span>06 · PTVR</span><span class="task-num">200</span></div>
+            <div class="task-name">Polyhedral Topology &amp; Visibility</div>
+          </button>
+          <button type="button" class="task-mini-card" data-carousel-target="bench-carousel" data-slide-index="6">
+            <div class="task-code"><span>07 · PSR</span><span class="task-num">200</span></div>
+            <div class="task-name">Projection &amp; Shadow Reasoning</div>
+          </button>
+          <button type="button" class="task-mini-card" data-carousel-target="bench-carousel" data-slide-index="7">
+            <div class="task-code"><span>08 · OMVR</span><span class="task-num">200</span></div>
+            <div class="task-name">Orthographic Multi-View Reasoning</div>
+          </button>
+          <button type="button" class="task-mini-card" data-carousel-target="bench-carousel" data-slide-index="8">
+            <div class="task-code"><span>09 · VSRR</span><span class="task-num">200</span></div>
+            <div class="task-name">Voxel Spatial-Relation Reasoning</div>
+          </button>
+          <button type="button" class="task-mini-card" data-carousel-target="bench-carousel" data-slide-index="9">
+            <div class="task-code"><span>10 · VSTR</span><span class="task-num">200</span></div>
+            <div class="task-name">Voxel State-Transformation Reasoning</div>
+          </button>
+        </div>
+
+        <div class="case-carousel-wrapper">
+          <div class="case-carousel" data-carousel="bench-carousel">
+            <div class="case-carousel-frame">
+              <div class="case-carousel-track">
+                <div class="case-slide is-active">
+                  <img src="./static/images/bench_cases/SGMR.png" alt="SGMR sample" data-caption="SGMR — Solid-Geometry Metric Reasoning (lengths, angles, cross-section areas, and volumes)." class="content-figure bordered-figure zoomable-img">
+                  <p class="embedded-caption"><b>SGMR (Solid-Geometry Metric Reasoning).</b> Quantitative 3D geometry involving lengths, angles, cross-sections, areas, and volumes. Structured annotations are shown for illustration only and withheld during evaluation.</p>
+                </div>
+                <div class="case-slide">
+                  <img src="./static/images/bench_cases/VC.png" alt="VC sample" data-caption="VC — Voxel Counting (visible and occluded unit cubes in 3D assemblies)." class="content-figure bordered-figure zoomable-img">
+                  <p class="embedded-caption"><b>VC (Voxel Counting).</b> Counting visible and hidden unit cubes in 3D voxel assemblies under occlusion and support constraints.</p>
+                </div>
+                <div class="case-slide">
+                  <img src="./static/images/bench_cases/DROT.png" alt="DROT sample" data-caption="DROT — Dice-Rolling Orientation Tracking along multi-step grid paths." class="content-figure bordered-figure zoomable-img">
+                  <p class="embedded-caption"><b>DROT (Dice-Rolling Orientation Tracking).</b> Tracking 3D rigid-body rotations of a die without slipping across multi-step grid trajectories and checkpoints.</p>
+                </div>
+                <div class="case-slide">
+                  <img src="./static/images/bench_cases/FGVGR.png" alt="FGVGR sample" data-caption="FGVGR — Fine-Grained Visual-Geometric Reasoning over tick-marked points and intersecting planes." class="content-figure bordered-figure zoomable-img">
+                  <p class="embedded-caption"><b>FGVGR (Fine-Grained Visual-Geometric Reasoning).</b> Reading fine-grained visual cues such as tick-defined edge ratios, colored section planes, and dihedral angles directly from 3D diagrams.</p>
+                </div>
+                <div class="case-slide">
+                  <img src="./static/images/bench_cases/NFMC.png" alt="NFMC sample" data-caption="NFMC — Net Folding and Marker Correspondence on 2D-to-3D polyhedral nets." class="content-figure bordered-figure zoomable-img">
+                  <p class="embedded-caption"><b>NFMC (Net Folding and Marker Correspondence).</b> Mentally folding 2D polyhedral nets into 3D solids and tracking marker adjacency, alignment, and relative orientations.</p>
+                </div>
+                <div class="case-slide">
+                  <img src="./static/images/bench_cases/PTVR.png" alt="PTVR sample" data-caption="PTVR — Polyhedral Topology and Visibility Reasoning." class="content-figure bordered-figure zoomable-img">
+                  <p class="embedded-caption"><b>PTVR (Polyhedral Topology and Visibility Reasoning).</b> Reasoning over face-edge-vertex connectivity, surface paths, and visible vs. hidden elements of polyhedra.</p>
+                </div>
+                <div class="case-slide">
+                  <img src="./static/images/bench_cases/PSR.png" alt="PSR sample" data-caption="PSR — Projection and Shadow Reasoning." class="content-figure bordered-figure zoomable-img">
+                  <p class="embedded-caption"><b>PSR (Projection and Shadow Reasoning).</b> Inferring planar projections, silhouettes, and shadow geometry from 3D configurations and cut solids.</p>
+                </div>
+                <div class="case-slide">
+                  <img src="./static/images/bench_cases/OMVR.png" alt="OMVR sample" data-caption="OMVR — Orthographic Multi-View Reasoning." class="content-figure bordered-figure zoomable-img">
+                  <p class="embedded-caption"><b>OMVR (Orthographic Multi-View Reasoning).</b> Matching 3D voxel or polyhedral solids with their front, side, and top orthographic views.</p>
+                </div>
+                <div class="case-slide">
+                  <img src="./static/images/bench_cases/VSRR.png" alt="VSRR sample" data-caption="VSRR — Voxel Spatial-Relation Reasoning." class="content-figure bordered-figure zoomable-img">
+                  <p class="embedded-caption"><b>VSRR (Voxel Spatial-Relation Reasoning).</b> Comparing relative 3D coordinates, distances, and directional relations among marked cubes inside an assembly.</p>
+                </div>
+                <div class="case-slide">
+                  <img src="./static/images/bench_cases/VSTR.png" alt="VSTR sample" data-caption="VSTR — Voxel State-Transformation Reasoning." class="content-figure bordered-figure zoomable-img">
+                  <p class="embedded-caption"><b>VSTR (Voxel State-Transformation Reasoning).</b> Predicting resulting 3D geometry and orthographic views after sequential voxel additions, removals, or moves.</p>
+                </div>
+              </div>
+            </div>
+
+            <button class="case-nav case-nav-prev" type="button" aria-label="Previous task">&#10094;</button>
+            <button class="case-nav case-nav-next" type="button" aria-label="Next task">&#10095;</button>
+
+            <div class="case-dots" aria-label="Task pagination">
+              <button class="case-dot is-active" type="button" aria-label="SGMR"></button>
+              <button class="case-dot" type="button" aria-label="VC"></button>
+              <button class="case-dot" type="button" aria-label="DROT"></button>
+              <button class="case-dot" type="button" aria-label="FGVGR"></button>
+              <button class="case-dot" type="button" aria-label="NFMC"></button>
+              <button class="case-dot" type="button" aria-label="PTVR"></button>
+              <button class="case-dot" type="button" aria-label="PSR"></button>
+              <button class="case-dot" type="button" aria-label="OMVR"></button>
+              <button class="case-dot" type="button" aria-label="VSRR"></button>
+              <button class="case-dot" type="button" aria-label="VSTR"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISTA Training Framework -->
+  <section class="section" id="vista">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered section-heading">The <span class="sc">VISTA</span> Training Framework</h2>
+      <p class="section-intro has-text-centered">
+        <b>V</b>isual-structure-<b>I</b>nformed and <b>S</b>ymbolic-<b>T</b>race-<b>A</b>ssisted training (<span class="sc">VISTA</span>) converts privileged formal conditions and symbolic traces into scalable, hint-free supervision for MLLMs.
+      </p>
+
+      <figure class="paper-figure-card">
+        <img
+          src="./static/images/fig4_vista_pipeline.png"
+          alt="VISTA training pipeline"
+          data-caption="Figure 4. Overview of the VISTA training framework: (a) privileged visual-structure and symbolic-trace guidance synthesizes hint-free SFT data via rejection sampling, (b) staged SFT followed by RLVR (GRPO/GSPO), and (c) reverse-KL on-policy distillation (OPD)."
+          class="content-figure bordered-figure zoomable-img"
+        >
+        <figcaption class="embedded-caption">
+          <b>Figure 4.</b> Overview of <span class="sc">VISTA</span>: (a) privileged visual-structure hints <i>h<sub>v</sub></i> and symbolic-trace hints <i>h<sub>r</sub></i> guide a teacher during rejection sampling, after which all hints are stripped to form hint-free SFT pairs (<i>x</i>, <i>y</i>); (b) SFT initializes RLVR with binary verifiable rewards (GRPO/GSPO); (c) reverse-KL on-policy distillation (OPD) is explored for policy transfer.
+        </figcaption>
+      </figure>
+
+      <!-- Motivating Analysis: Privileged Hints -->
+      <div class="columns is-vcentered is-variable is-6 section-top-gap">
+        <div class="column is-5-desktop">
+          <h3 class="title is-4">Why Visual-Structure Guidance Matters</h3>
+          <div class="content has-text-justified">
+            <p>
+              Our diagnostic study reveals that the primary bottleneck for MLLMs on <span class="sc">S²Bench</span> is not algebraic calculation, but <b>fine-grained visual perception and 3D structural recovery</b>. In a 100-failure audit of Qwen3.5-27B, <b>61%</b> of first errors stem from visual-structural reading and <b>27%</b> from spatial-state construction, versus only <b>12%</b> from arithmetic.
+            </p>
+            <p>
+              Supplying privileged visual hints <i>h<sub>v</sub></i> and reasoning hints <i>h<sub>r</sub></i> boosts nine-task accuracy from <b>12.4% &rarr; 42.2%</b> at 9B and from <b>18.1% &rarr; 67.6%</b> at 27B (with <i>h<sub>v</sub></i> alone lifting 27B to <b>64.4%</b>). <span class="sc">VISTA</span> uses these hints <em>solely during teacher synthesis</em>; trained students receive only the raw question and diagram at both training and test time.
+            </p>
+          </div>
+        </div>
+        <div class="column is-7-desktop">
+          <figure class="paper-figure-card compact-card">
+            <img
+              src="./static/images/fig5_privileged_hints.png"
+              alt="Effect of privileged hints across nine tasks"
+              data-caption="Figure 5. Effect of combined privileged visual-structure and symbolic-trace hints across nine non-VC tasks for Qwen3.5-9B (+29.8pp) and Qwen3.5-27B (+49.5pp)."
+              class="content-figure bordered-figure zoomable-img"
+            >
+            <figcaption class="embedded-caption">
+              <b>Figure 5.</b> Effect of combined privileged hints across nine tasks (excluding VC, which is always synthesized hint-free). Privileged visual structure unlocks difficult spatial categories such as FGVGR, OMVR, VSRR, and VSTR.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Leaderboard on S2Bench (SolidGeo-inspired, modernized) -->
+  <section class="section light-section" id="leaderboard">
+    <div class="container container-wide">
+      <h2 class="title is-3 has-text-centered section-heading">Leaderboard on <span class="sc">S²Bench</span></h2>
+      <p class="section-intro has-text-centered">
+        Accuracy (%) across all ten tasks of <span class="sc">S²Bench</span> (2,000 problems), overall accuracy, and average output tokens. Click any column header to sort dynamically, or filter by model family. <span class="score-best">Red bold</span> and <span class="score-second">blue underline</span> mark the best and second-best scores within the active view.
+      </p>
+
+      <div class="table-card">
+        <div class="leaderboard-controls">
+          <div class="filter-pills" role="group" aria-label="Filter models">
+            <button type="button" class="filter-pill is-active" data-lb-filter="all">All Models (27)</button>
+            <button type="button" class="filter-pill" data-lb-filter="ours">VISTA (Ours, 6)</button>
+            <button type="button" class="filter-pill" data-lb-filter="proprietary">Proprietary MLLMs (8)</button>
+            <button type="button" class="filter-pill" data-lb-filter="opensource">Open-Source MLLMs (11)</button>
+            <button type="button" class="filter-pill" data-lb-filter="textonly">Text-Only LLMs (2)</button>
+          </div>
+          <div class="leaderboard-note-bar">
+            <i class="fas fa-sort"></i> Click any header to sort
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="academic-table" id="s2bench-leaderboard">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th class="text-left sortable" data-sort-key="model">Model <span class="sort-indicator">⇅</span></th>
+                <th>Category</th>
+                <th class="sortable" data-sort-key="sgmr" title="Solid-Geometry Metric Reasoning">SGMR <span class="sort-indicator">⇅</span></th>
+                <th class="sortable" data-sort-key="vc" title="Voxel Counting">VC <span class="sort-indicator">⇅</span></th>
+                <th class="sortable" data-sort-key="drot" title="Dice-Rolling Orientation Tracking">DROT <span class="sort-indicator">⇅</span></th>
+                <th class="sortable" data-sort-key="fgvgr" title="Fine-Grained Visual-Geometric Reasoning">FGVGR <span class="sort-indicator">⇅</span></th>
+                <th class="sortable" data-sort-key="nfmc" title="Net Folding and Marker Correspondence">NFMC <span class="sort-indicator">⇅</span></th>
+                <th class="sortable" data-sort-key="ptvr" title="Polyhedral Topology and Visibility Reasoning">PTVR <span class="sort-indicator">⇅</span></th>
+                <th class="sortable" data-sort-key="psr" title="Projection and Shadow Reasoning">PSR <span class="sort-indicator">⇅</span></th>
+                <th class="sortable" data-sort-key="omvr" title="Orthographic Multi-View Reasoning">OMVR <span class="sort-indicator">⇅</span></th>
+                <th class="sortable" data-sort-key="vsrr" title="Voxel Spatial-Relation Reasoning">VSRR <span class="sort-indicator">⇅</span></th>
+                <th class="sortable" data-sort-key="vstr" title="Voxel State-Transformation Reasoning">VSTR <span class="sort-indicator">⇅</span></th>
+                <th class="sortable is-sorted" data-sort-key="overall">Overall <span class="sort-indicator">▼</span></th>
+                <th class="sortable" data-sort-key="tokens" title="Average output tokens">Tokens <span class="sort-indicator">⇅</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Populated dynamically by static/js/site.js -->
+            </tbody>
+          </table>
+        </div>
+        <p class="embedded-caption">
+          <b>Key takeaways:</b> (1) Text-only LLMs score below 8%, confirming strong visual dependence. (2) All 11 evaluated open-source MLLMs remain below 30% overall (max 28.4%), while the top proprietary model GPT-5.6-Sol reaches 67.2%. (3) <b class="sc">VISTA-RL-27B</b> achieves <b>50.9%</b> overall—outperforming every evaluated open-source MLLM by over +22 points and surpassing Gemini-3.7-Flash (47.4%) and Claude-Sonnet-5 (39.8%).
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key Results Section -->
+  <section class="section" id="results">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered section-heading">Key Experimental Results</h2>
+
+      <!-- 4 Metric Cards (Geoparsing style) -->
+      <div class="columns is-multiline">
+        <div class="column is-3-desktop is-6-tablet">
+          <div class="metric-card">
+            <div class="metric-value">50.9%</div>
+            <div class="metric-delta">+31.5pp vs. Base</div>
+            <div class="metric-label">VISTA-RL-27B on <span class="sc">S²Bench</span></div>
+          </div>
+        </div>
+        <div class="column is-3-desktop is-6-tablet">
+          <div class="metric-card">
+            <div class="metric-value">42.4%</div>
+            <div class="metric-delta">+28.4pp vs. Base</div>
+            <div class="metric-label">VISTA-RL-9B on <span class="sc">S²Bench</span></div>
+          </div>
+        </div>
+        <div class="column is-3-desktop is-6-tablet">
+          <div class="metric-card">
+            <div class="metric-value">+14.6</div>
+            <div class="metric-delta">Mean +8.3pp Spatial OOD</div>
+            <div class="metric-label">MindCube gain (27B real-world transfer)</div>
+          </div>
+        </div>
+        <div class="column is-3-desktop is-6-tablet">
+          <div class="metric-card">
+            <div class="metric-value">78.3%</div>
+            <div class="metric-delta">+43.6pp vs. Base (34.7%)</div>
+            <div class="metric-label">Step-level reasoning validity (200-item audit)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Table 3: Training & Direct-RL Ablations -->
+      <div class="table-card section-top-gap">
+        <h3 class="title is-5" style="margin-bottom: 0.75rem;">Post-Training &amp; Direct-RL Ablations on <span class="sc">S²Bench</span></h3>
+        <div class="table-scroll">
+          <table class="academic-table">
+            <thead>
+              <tr>
+                <th>Scale</th>
+                <th class="text-left">Training Recipe</th>
+                <th>SGMR</th>
+                <th>VC</th>
+                <th>DROT</th>
+                <th>FGVGR</th>
+                <th>NFMC</th>
+                <th>PTVR</th>
+                <th>PSR</th>
+                <th>OMVR</th>
+                <th>VSRR</th>
+                <th>VSTR</th>
+                <th>Overall</th>
+                <th>Avg. Tokens</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="group-divider"><td colspan="14">(a) Main Training Results</td></tr>
+              <tr>
+                <td rowspan="4"><b>9B</b></td>
+                <td class="text-left"><span class="model-cell"><img src="./static/images/model_logos/qwen.png" alt="Qwen" class="model-logo">Qwen3.5-9B (Base)</span></td>
+                <td>48.5</td><td>28.5</td><td>0.5</td><td>0.0</td><td>0.0</td><td>6.0</td><td>22.0</td><td>25.0</td><td>3.5</td><td>6.0</td><td>14.0</td><td>12,313</td>
+              </tr>
+              <tr>
+                <td class="text-left"><span class="model-cell"><img src="./static/images/model_logos/logo.png" alt="VISTA" class="model-logo">VISTA-SFT-9B</span></td>
+                <td>62.5</td><td>38.0</td><td>12.0</td><td>51.5</td><td><b>4.0</b></td><td><b>15.5</b></td><td>35.5</td><td>55.0</td><td>37.5</td><td>64.0</td><td>37.6</td><td>11,415</td>
+              </tr>
+              <tr class="ours-row">
+                <td class="text-left"><span class="model-cell"><img src="./static/images/model_logos/logo.png" alt="VISTA" class="model-logo"><b>VISTA-RL-9B</b></span></td>
+                <td><b>66.5</b></td><td>48.5</td><td><b>26.5</b></td><td><b>59.5</b></td><td>3.5</td><td><b>15.5</b></td><td><b>38.0</b></td><td><b>57.5</b></td><td><b>40.5</b></td><td><b>67.5</b></td><td><b>42.4</b> <span class="gain-pos">(+28.4)</span></td><td>11,276</td>
+              </tr>
+              <tr>
+                <td class="text-left"><span class="model-cell"><img src="./static/images/model_logos/logo.png" alt="VISTA" class="model-logo">VISTA-OPD-9B</span></td>
+                <td>51.0</td><td><b>53.5</b></td><td>3.5</td><td>19.5</td><td>0.0</td><td>5.5</td><td>24.0</td><td>49.0</td><td>35.0</td><td>46.0</td><td>28.7</td><td>10,934</td>
+              </tr>
+              <tr>
+                <td rowspan="4"><b>27B</b></td>
+                <td class="text-left"><span class="model-cell"><img src="./static/images/model_logos/qwen.png" alt="Qwen" class="model-logo">Qwen3.5-27B (Base)</span></td>
+                <td>59.5</td><td>31.5</td><td>5.5</td><td>0.0</td><td>0.0</td><td>9.0</td><td>41.5</td><td>32.0</td><td>5.0</td><td>10.5</td><td>19.4</td><td>11,826</td>
+              </tr>
+              <tr>
+                <td class="text-left"><span class="model-cell"><img src="./static/images/model_logos/logo.png" alt="VISTA" class="model-logo">VISTA-SFT-27B</span></td>
+                <td>61.0</td><td>58.5</td><td>21.0</td><td>61.0</td><td>5.5</td><td><b>24.0</b></td><td>32.5</td><td>61.0</td><td>48.0</td><td>64.0</td><td>43.7</td><td>11,556</td>
+              </tr>
+              <tr class="ours-row">
+                <td class="text-left"><span class="model-cell"><img src="./static/images/model_logos/logo.png" alt="VISTA" class="model-logo"><b>VISTA-RL-27B</b></span></td>
+                <td><b>75.5</b></td><td><b>66.0</b></td><td><b>37.0</b></td><td><b>75.5</b></td><td><b>7.5</b></td><td>18.0</td><td><b>44.5</b></td><td><b>64.0</b></td><td><b>50.0</b></td><td><b>71.0</b></td><td><b>50.9</b> <span class="gain-pos">(+31.5)</span></td><td>10,940</td>
+              </tr>
+              <tr>
+                <td class="text-left"><span class="model-cell"><img src="./static/images/model_logos/logo.png" alt="VISTA" class="model-logo">VISTA-OPD-27B</span></td>
+                <td>63.5</td><td>61.0</td><td>10.5</td><td>24.5</td><td>1.0</td><td>9.0</td><td>44.0</td><td>59.0</td><td>38.5</td><td>40.5</td><td>35.2</td><td>10,420</td>
+              </tr>
+              <tr class="group-divider"><td colspan="14">(b) Direct-RL Controls (Without SFT Initialization)</td></tr>
+              <tr>
+                <td rowspan="2"><b>9B</b></td>
+                <td class="text-left"><span class="model-cell"><img src="./static/images/model_logos/qwen.png" alt="Qwen" class="model-logo">Direct GRPO</span></td>
+                <td>64.0</td><td>29.5</td><td>1.5</td><td>0.0</td><td>0.0</td><td>5.0</td><td>29.5</td><td>30.5</td><td>4.5</td><td>4.5</td><td>16.9</td><td>16,021</td>
+              </tr>
+              <tr>
+                <td class="text-left"><span class="model-cell"><img src="./static/images/model_logos/qwen.png" alt="Qwen" class="model-logo">Direct GSPO</span></td>
+                <td>67.0</td><td>29.0</td><td>1.0</td><td>0.0</td><td>0.0</td><td>5.0</td><td>27.5</td><td>29.5</td><td>5.0</td><td>2.0</td><td>16.6</td><td>11,297</td>
+              </tr>
+              <tr>
+                <td rowspan="2"><b>27B</b></td>
+                <td class="text-left"><span class="model-cell"><img src="./static/images/model_logos/qwen.png" alt="Qwen" class="model-logo">Direct GRPO</span></td>
+                <td>81.5</td><td>33.0</td><td>4.5</td><td>0.0</td><td>0.0</td><td>9.5</td><td>46.5</td><td>31.5</td><td>4.0</td><td>11.5</td><td>22.2</td><td>13,613</td>
+              </tr>
+              <tr>
+                <td class="text-left"><span class="model-cell"><img src="./static/images/model_logos/qwen.png" alt="Qwen" class="model-logo">Direct GSPO</span></td>
+                <td>81.5</td><td>30.0</td><td>6.0</td><td>0.0</td><td>0.5</td><td>8.5</td><td>46.5</td><td>34.5</td><td>6.5</td><td>6.5</td><td>22.1</td><td>13,873</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="embedded-caption">
+          <b>Table 3.</b> Symbol-guided SFT provides critical structural initialization: direct GRPO/GSPO without SFT reaches only 16.9%/22.2%, whereas staged <span class="sc">VISTA</span> SFT→RL reaches <b>42.4%</b> (9B) and <b>50.9%</b> (27B) while reducing average token usage.
+        </p>
+      </div>
+
+      <!-- Table 4: Out-of-Domain Generalization -->
+      <div class="table-card section-top-gap">
+        <h3 class="title is-5" style="margin-bottom: 0.75rem;">Out-of-Domain Generalization Across 7 External Benchmarks</h3>
+        <div class="table-scroll">
+          <table class="academic-table">
+            <thead>
+              <tr>
+                <th rowspan="2">Scale</th>
+                <th rowspan="2" class="text-left">Model</th>
+                <th colspan="4">Multimodal Math Reasoning</th>
+                <th colspan="3">Spatial Perception &amp; Intelligence</th>
+                <th rowspan="2">Avg. Acc.</th>
+              </tr>
+              <tr>
+                <th>MathVision</th>
+                <th>DynaSolidGeo</th>
+                <th>SolidFGeo2K</th>
+                <th>SolidGeo</th>
+                <th>MindCube</th>
+                <th>MMSI</th>
+                <th>3DSRBench</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td rowspan="4"><b>9B</b></td>
+                <td class="text-left"><span class="model-cell"><img src="./static/images/model_logos/qwen.png" alt="Qwen" class="model-logo">Qwen3.5-9B (Base)</span></td>
+                <td>65.1</td><td>54.4</td><td>40.9</td><td>38.7</td><td>42.4</td><td>32.6</td><td>65.1</td><td>48.5</td>
+              </tr>
+              <tr>
+                <td class="text-left"><span class="model-cell"><img src="./static/images/model_logos/logo.png" alt="VISTA" class="model-logo">VISTA-SFT-9B</span></td>
+                <td>66.0</td><td>55.8</td><td>41.5</td><td>38.9</td><td>54.1</td><td>37.7</td><td>67.6</td><td>51.7</td>
+              </tr>
+              <tr class="ours-row">
+                <td class="text-left"><span class="model-cell"><img src="./static/images/model_logos/logo.png" alt="VISTA" class="model-logo"><b>VISTA-RL-9B</b></span></td>
+                <td><b>67.3</b></td><td><b>57.2</b></td><td><b>42.6</b></td><td>39.5</td><td><b>56.6</b> <span class="gain-pos">(+14.2)</span></td><td><b>39.8</b> <span class="gain-pos">(+7.2)</span></td><td><b>68.7</b> <span class="gain-pos">(+3.6)</span></td><td><b>53.1</b> <span class="gain-pos">(+4.6)</span></td>
+              </tr>
+              <tr>
+                <td class="text-left"><span class="model-cell"><img src="./static/images/model_logos/logo.png" alt="VISTA" class="model-logo">VISTA-OPD-9B</span></td>
+                <td>66.2</td><td>56.3</td><td>42.2</td><td><b>40.2</b></td><td>48.7</td><td>35.1</td><td>67.8</td><td>50.9</td>
+              </tr>
+              <tr>
+                <td rowspan="4"><b>27B</b></td>
+                <td class="text-left"><span class="model-cell"><img src="./static/images/model_logos/qwen.png" alt="Qwen" class="model-logo">Qwen3.5-27B (Base)</span></td>
+                <td>68.1</td><td>60.6</td><td>39.9</td><td>40.2</td><td>52.5</td><td>35.7</td><td>67.0</td><td>52.0</td>
+              </tr>
+              <tr>
+                <td class="text-left"><span class="model-cell"><img src="./static/images/model_logos/logo.png" alt="VISTA" class="model-logo">VISTA-SFT-27B</span></td>
+                <td>69.2</td><td>62.3</td><td>41.7</td><td>40.8</td><td>64.8</td><td>40.3</td><td>69.8</td><td>55.6</td>
+              </tr>
+              <tr class="ours-row">
+                <td class="text-left"><span class="model-cell"><img src="./static/images/model_logos/logo.png" alt="VISTA" class="model-logo"><b>VISTA-RL-27B</b></span></td>
+                <td><b>70.6</b></td><td><b>64.1</b></td><td><b>42.6</b></td><td><b>41.6</b></td><td><b>67.1</b> <span class="gain-pos">(+14.6)</span></td><td><b>42.2</b> <span class="gain-pos">(+6.5)</span></td><td><b>70.7</b> <span class="gain-pos">(+3.7)</span></td><td><b>57.0</b> <span class="gain-pos">(+5.0)</span></td>
+              </tr>
+              <tr>
+                <td class="text-left"><span class="model-cell"><img src="./static/images/model_logos/logo.png" alt="VISTA" class="model-logo">VISTA-OPD-27B</span></td>
+                <td>70.0</td><td>63.6</td><td>42.0</td><td><b>41.6</b></td><td>60.2</td><td>38.4</td><td>68.9</td><td>55.0</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="embedded-caption">
+          <b>Table 4.</b> Out-of-domain transfer across human-authored competition geometry benchmarks (MathVision, SolidGeo, SolidFGeo2K, DynaSolidGeo) and real-world/mixed-scene spatial benchmarks (MindCube, MMSI, 3DSRBench). <span class="sc">VISTA-RL</span> improves every benchmark at both scales, averaging <b>+8.3pp</b> on spatial intelligence.
+        </p>
+      </div>
+
+      <!-- Deep-Dive Analyses Tabs -->
+      <div class="section-top-gap">
+        <h3 class="title is-4 has-text-centered" style="margin-bottom: 0.9rem;">Deep-Dive Diagnostic Analyses</h3>
+        <div class="analysis-tab-bar" role="tablist">
+          <button type="button" class="filter-pill is-active" data-analysis-tab="supervision">Supervision Attribution</button>
+          <button type="button" class="filter-pill" data-analysis-tab="breadth">Theorem-Library Breadth</button>
+          <button type="button" class="filter-pill" data-analysis-tab="process">Step-Level Process Audit</button>
+          <button type="button" class="filter-pill" data-analysis-tab="formal">Formal Scale vs. Hilbert-Geo</button>
+        </div>
+
+        <!-- Tab 1: Supervision Attribution -->
+        <div class="table-card analysis-panel is-active" data-analysis-panel="supervision">
+          <div class="table-scroll">
+            <table class="academic-table">
+              <thead>
+                <tr>
+                  <th class="text-left">Training Protocol</th>
+                  <th class="text-left">Teacher Synthesis Input</th>
+                  <th>SFT Size</th>
+                  <th>Qwen3.5-9B Accuracy (%)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="text-left">Full accepted set (from 10K pool)</td><td class="text-left">Question + image (no hint)</td><td>1,977</td><td>18.5</td></tr>
+                <tr><td class="text-left">Full accepted set</td><td class="text-left">+ Reasoning hint (<em>h<sub>r</sub></em>)</td><td>2,108</td><td>19.4</td></tr>
+                <tr><td class="text-left">Full accepted set</td><td class="text-left">+ Visual-structure hint (<em>h<sub>v</sub></em>)</td><td>6,089</td><td>33.9</td></tr>
+                <tr class="ours-row"><td class="text-left">Full accepted set</td><td class="text-left"><b>+ Combined hints (<em>h<sub>v</sub></em> + <em>h<sub>r</sub></em>)</b></td><td><b>6,422</b></td><td><b>37.6</b></td></tr>
+                <tr class="group-divider"><td colspan="4">Controlled Identical-Problem-ID Intersection (Fixed Questions, Images &amp; Sample Count)</td></tr>
+                <tr><td class="text-left">Identical problem IDs</td><td class="text-left">Question + image (no hint)</td><td>1,934</td><td>18.2</td></tr>
+                <tr><td class="text-left">Identical problem IDs</td><td class="text-left">+ Reasoning hint (<em>h<sub>r</sub></em>)</td><td>1,934</td><td>18.6</td></tr>
+                <tr><td class="text-left">Identical problem IDs</td><td class="text-left">+ Visual-structure hint (<em>h<sub>v</sub></em>)</td><td>1,934</td><td>19.2</td></tr>
+                <tr class="ours-row"><td class="text-left">Identical problem IDs</td><td class="text-left"><b>+ Combined hints (<em>h<sub>v</sub></em> + <em>h<sub>r</sub></em>)</b></td><td><b>1,934</b></td><td><b>19.8</b></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="embedded-caption">
+            Even on the exact same 1,934 problem IDs, student accuracy increases monotonically from 18.2% to 19.8%, proving richer demonstration quality; across the full pool, visual-structure hints triple supervision coverage (1,977 → 6,089) and drive a +15.4pp jump, with <em>h<sub>r</sub></em> adding another +3.7pp.
+          </p>
+        </div>
+
+        <!-- Tab 2: Theorem Library Breadth -->
+        <div class="table-card analysis-panel" data-analysis-panel="breadth">
+          <div class="table-scroll">
+            <table class="academic-table">
+              <thead>
+                <tr>
+                  <th class="text-left">Benchmark</th>
+                  <th>Qwen3.5-9B Base</th>
+                  <th>Restricted SFT (227 families)</th>
+                  <th>Full-Library SFT (680 families)</th>
+                  <th>Gain</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="ours-row"><td class="text-left"><b>S²Bench</b></td><td>14.0</td><td>26.2</td><td><b>37.6</b></td><td><span class="gain-pos">+11.4</span></td></tr>
+                <tr><td class="text-left">MindCube</td><td>42.4</td><td>50.2</td><td><b>54.1</b></td><td><span class="gain-pos">+3.9</span></td></tr>
+                <tr><td class="text-left">MMSI-Bench</td><td>32.6</td><td>34.8</td><td><b>37.7</b></td><td><span class="gain-pos">+2.9</span></td></tr>
+                <tr><td class="text-left">3DSRBench</td><td>65.1</td><td>66.6</td><td><b>67.6</b></td><td><span class="gain-pos">+1.0</span></td></tr>
+                <tr><td class="text-left">DynaSolidGeo</td><td>54.4</td><td>55.1</td><td><b>55.8</b></td><td><span class="gain-pos">+0.7</span></td></tr>
+                <tr><td class="text-left">MathVision / SolidFGeo2K / SolidGeo</td><td>65.1 / 40.9 / 38.7</td><td>65.6 / 41.2 / 38.8</td><td><b>66.0 / 41.5 / 38.9</b></td><td><span class="gain-pos">+0.1–0.4</span></td></tr>
+                <tr class="ours-row"><td class="text-left"><b>Eight-Benchmark Mean</b></td><td>44.2</td><td>47.3</td><td><b>49.9</b></td><td><span class="gain-pos">+2.6</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="embedded-caption">
+            Controlling for SFT dataset size (6,336 vs. 6,422 examples), expanding from 227 to all 680 theorem families improves every single benchmark—demonstrating that formal-library breadth directly enhances both in-domain and out-of-domain spatial generalization.
+          </p>
+        </div>
+
+        <!-- Tab 3: Process Audit -->
+        <div class="table-card analysis-panel" data-analysis-panel="process">
+          <div class="table-scroll">
+            <table class="academic-table">
+              <thead>
+                <tr>
+                  <th class="text-left">Model (Hint-Free Evaluation)</th>
+                  <th>Full S²Bench Acc.</th>
+                  <th>Paired 200-Problem Sample</th>
+                  <th>Step-Level Validity</th>
+                  <th>Reasoning Error | Correct</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="text-left">Qwen3.5-27B (Base)</td>
+                  <td>19.4%</td>
+                  <td>36 / 200 (18.0%)</td>
+                  <td>682 / 1,968 (34.7%)</td>
+                  <td>5.0%</td>
+                </tr>
+                <tr class="ours-row">
+                  <td class="text-left"><b>VISTA-RL-27B (Ours)</b></td>
+                  <td><b>50.9%</b></td>
+                  <td><b>101 / 200 (50.5%)</b></td>
+                  <td><b>1,405 / 1,795 (78.3%)</b></td>
+                  <td><b>2.0%</b></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="embedded-caption">
+            In a paired 200-problem process audit (20 per task), <span class="sc">VISTA-RL-27B</span> raises atomic step-level validity by <b>+43.6 percentage points</b> (34.7% → 78.3%) while cutting reasoning errors among correct answers by more than half (5.0% → 2.0%), and even surpasses the hinted teacher on SGMR (75.5% vs. 60.0%) and PSR (44.5% vs. 42.0%).
+          </p>
+        </div>
+
+        <!-- Tab 4: Formal Scale vs Hilbert-Geo -->
+        <div class="table-card analysis-panel" data-analysis-panel="formal">
+          <div class="table-scroll">
+            <table class="academic-table">
+              <thead>
+                <tr>
+                  <th class="text-left">Formal System Component / Capability Area</th>
+                  <th>Hilbert-Geo</th>
+                  <th><span class="sc">SolidGeoGen</span> (Ours)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="text-left">Entity predicates</td><td>11</td><td><b>50</b></td></tr>
+                <tr><td class="text-left">Relation predicates</td><td>8</td><td><b>100</b></td></tr>
+                <tr><td class="text-left">Attribute functions</td><td>30</td><td><b>322</b></td></tr>
+                <tr class="ours-row"><td class="text-left"><b>Total GDL Symbols</b></td><td>49</td><td><b>472</b> (9.6×)</td></tr>
+                <tr class="group-divider"><td colspan="3">Executable Theorem Families by Capability Area</td></tr>
+                <tr><td class="text-left">Metrics, similarity, and extrema</td><td>13</td><td><b>226</b></td></tr>
+                <tr><td class="text-left">Cross-sections and cut solids</td><td>0</td><td><b>118</b></td></tr>
+                <tr><td class="text-left">Distances, angles, and dihedrals</td><td>13</td><td><b>90</b></td></tr>
+                <tr><td class="text-left">Solids of revolution and curved geometry</td><td>0</td><td><b>64</b></td></tr>
+                <tr><td class="text-left">Spatial-task semantics (voxel, dice, views, visibility)</td><td>0</td><td><b>52</b></td></tr>
+                <tr><td class="text-left">Inscribed, circumscribed, and composite solids</td><td>7</td><td><b>49</b></td></tr>
+                <tr><td class="text-left">Folding, unfolding, and surface paths</td><td>0</td><td><b>45</b></td></tr>
+                <tr><td class="text-left">Coordinate and vector methods</td><td>0</td><td><b>36</b></td></tr>
+                <tr class="ours-row"><td class="text-left"><b>Total Theorem Families</b></td><td>33</td><td><b>680</b> (20.6×)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="embedded-caption">
+            <span class="sc">SolidGeoGen</span> expands solid-geometry formal coverage by 9.6× in GDL vocabulary and 20.6× in executable theorem families, adding native support for cross-sections, folding/unfolding, curved solids, and unified spatial-task execution.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Qualitative Case Studies (Geoparsing-inspired Carousel) -->
+  <section class="section light-section" id="cases">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered section-heading">Qualitative Case Studies</h2>
+      <p class="section-intro has-text-centered">
+        Side-by-side response comparisons between <b>Qwen3.5-27B (Base)</b> and <b class="sc">VISTA-RL-27B</b> on the exact same hint-free question and diagram. While the base model loses track of 3D state or misreads fine-grained visual cues, <span class="sc">VISTA-RL-27B</span> maintains coherent spatial representations and arrives at the verified answer.
+      </p>
+
+      <div class="case-tabs" role="group" aria-label="Select case study">
+        <button type="button" class="case-tab-btn is-active" data-carousel-target="output-carousel" data-slide-index="0">DROT</button>
+        <button type="button" class="case-tab-btn" data-carousel-target="output-carousel" data-slide-index="1">FGVGR</button>
+        <button type="button" class="case-tab-btn" data-carousel-target="output-carousel" data-slide-index="2">NFMC</button>
+        <button type="button" class="case-tab-btn" data-carousel-target="output-carousel" data-slide-index="3">PTVR</button>
+        <button type="button" class="case-tab-btn" data-carousel-target="output-carousel" data-slide-index="4">VC</button>
+        <button type="button" class="case-tab-btn" data-carousel-target="output-carousel" data-slide-index="5">VSRR</button>
+        <button type="button" class="case-tab-btn" data-carousel-target="output-carousel" data-slide-index="6">VSTR</button>
+      </div>
+
+      <div class="case-carousel-wrapper">
+        <div class="case-carousel" data-carousel="output-carousel">
+          <div class="case-carousel-frame">
+            <div class="case-carousel-track">
+              <div class="case-slide is-active">
+                <img src="./static/images/output_cases/DROT.png" alt="DROT response comparison" data-caption="Case 1 (DROT): VISTA-RL-27B accurately tracks the 22-step die-rolling orientation sequence using nearly 3× fewer tokens than the failing base model." class="content-figure bordered-figure zoomable-img">
+                <p class="embedded-caption"><b>Case 1 (DROT).</b> Qwen3.5-27B loses track of the die orientation and checkpoint sequence (11,231 tokens, incorrect), whereas <span class="sc">VISTA-RL-27B</span> explicitly updates face states step-by-step and obtains the verified answer in 4,111 tokens.</p>
+              </div>
+              <div class="case-slide">
+                <img src="./static/images/output_cases/FGVGR.png" alt="FGVGR response comparison" data-caption="Case 2 (FGVGR): VISTA-RL-27B faithfully recovers tick-marked edge points and intersecting section planes." class="content-figure bordered-figure zoomable-img">
+                <p class="embedded-caption"><b>Case 2 (FGVGR).</b> Qwen3.5-27B misinterprets the fine-grained tick ratios and intersecting planes on the triangular prism, while <span class="sc">VISTA-RL-27B</span> reconstructs the exact coordinates, section polygons, and dihedral metric.</p>
+              </div>
+              <div class="case-slide">
+                <img src="./static/images/output_cases/NFMC.png" alt="NFMC response comparison" data-caption="Case 3 (NFMC): VISTA-RL-27B tracks folded faces and marker orientation consistently." class="content-figure bordered-figure zoomable-img">
+                <p class="embedded-caption"><b>Case 3 (NFMC).</b> The base model mishandles 3D orientation changes induced by net folding, whereas <span class="sc">VISTA-RL-27B</span> tracks face adjacencies and marker correspondences accurately.</p>
+              </div>
+              <div class="case-slide">
+                <img src="./static/images/output_cases/PTVR.png" alt="PTVR response comparison" data-caption="Case 4 (PTVR): VISTA-RL-27B resolves polyhedral face connectivity and edge visibility." class="content-figure bordered-figure zoomable-img">
+                <p class="embedded-caption"><b>Case 4 (PTVR).</b> Qwen3.5-27B draws an incorrect topological inference from visible and hidden edges, while <span class="sc">VISTA-RL-27B</span> reasons coherently over face connectivity and reaches the verified solution.</p>
+              </div>
+              <div class="case-slide">
+                <img src="./static/images/output_cases/VC.png" alt="VC response comparison" data-caption="Case 5 (VC): VISTA-RL-27B systematically decomposes the 3D voxel stack to return the exact cube count." class="content-figure bordered-figure zoomable-img">
+                <p class="embedded-caption"><b>Case 5 (VC).</b> The base model miscounts occluded cubes, whereas <span class="sc">VISTA-RL-27B</span> systematically decomposes the 3D voxel structure by layers/columns and returns the verified count (even though VC was synthesized completely hint-free).</p>
+              </div>
+              <div class="case-slide">
+                <img src="./static/images/output_cases/VSRR.png" alt="VSRR response comparison" data-caption="Case 6 (VSRR): VISTA-RL-27B establishes a consistent 3D coordinate representation of marked cubes." class="content-figure bordered-figure zoomable-img">
+                <p class="embedded-caption"><b>Case 6 (VSRR).</b> Qwen3.5-27B derives inconsistent spatial relations from the perspective view, while <span class="sc">VISTA-RL-27B</span> establishes a coherent 3D representation of the voxel assembly and answers correctly.</p>
+              </div>
+              <div class="case-slide">
+                <img src="./static/images/output_cases/VSTR.png" alt="VSTR response comparison" data-caption="Case 7 (VSTR): VISTA-RL-27B propagates sequential voxel edits accurately to the updated orthographic view." class="content-figure bordered-figure zoomable-img">
+                <p class="embedded-caption"><b>Case 7 (VSTR).</b> The base model fails to propagate structural edits through the complete voxel state, whereas <span class="sc">VISTA-RL-27B</span> reconstructs the updated 3D configuration and matches the target view.</p>
+              </div>
+            </div>
+          </div>
+
+          <button class="case-nav case-nav-prev" type="button" aria-label="Previous case">&#10094;</button>
+          <button class="case-nav case-nav-next" type="button" aria-label="Next case">&#10095;</button>
+
+          <div class="case-dots" aria-label="Case study pagination">
+            <button class="case-dot is-active" type="button" aria-label="Case 1"></button>
+            <button class="case-dot" type="button" aria-label="Case 2"></button>
+            <button class="case-dot" type="button" aria-label="Case 3"></button>
+            <button class="case-dot" type="button" aria-label="Case 4"></button>
+            <button class="case-dot" type="button" aria-label="Case 5"></button>
+            <button class="case-dot" type="button" aria-label="Case 6"></button>
+            <button class="case-dot" type="button" aria-label="Case 7"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BibTeX -->
+  <section class="section" id="bibtex">
+    <div class="container is-max-desktop content">
+      <h2 class="title is-3 has-text-centered section-heading">BibTeX</h2>
+      <div class="bibtex-wrapper">
+        <button type="button" class="copy-btn" id="copy-bibtex-btn">
+          <i class="far fa-copy"></i> Copy
+        </button>
+<pre><code id="bibtex-code">@inproceedings{wang2027solidgeogen,
+  title={SolidGeoGen: Advancing Multimodal Solid-Geometry and Spatial Reasoning through Verifiable Symbolic Generation},
+  author={Wang, Peijie and Zhang, Ming-Liang and Wang, Yingyao and Cao, Jun and Li, Zhong-Zhi and Bu, Pi and Sun, Hongda and Peng, Houwen and Yin, Fei and Liu, Cheng-Lin},
+  booktitle={International Conference on Learning Representations (ICLR)},
+  year={2027}
+}</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container is-max-desktop">
+      <div class="footer-logos">
+        <img src="./static/images/casia_logo.png" alt="CASIA logo" class="footer-logo-large">
+        <img src="./static/images/ucas_logo.png" alt="UCAS logo" class="footer-logo-large">
+      </div>
+      <p class="footer-note">
+        Website design inspired by <a href="https://eternal8080.github.io/geoparsing.github.io/" target="_blank" rel="noopener noreferrer">Geoparsing</a> and <a href="https://solidgeo.github.io/" target="_blank" rel="noopener noreferrer">SolidGeo</a>.
+        Licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Full-Resolution Image Lightbox Modal -->
+  <div class="lightbox-modal" id="lightbox-modal" role="dialog" aria-modal="true" aria-label="Image preview">
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close preview">&times;</button>
+      <img id="lightbox-img" src="" alt="">
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </div>
+</body>
+</html>
