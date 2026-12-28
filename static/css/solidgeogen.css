@@ -867,6 +867,21 @@ pre {
   object-fit: contain;
 }
 
+.footer-logo-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.footer-logo-caption {
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: #475569;
+  line-height: 1.2;
+}
+
 .footer-note {
   text-align: center;
   color: var(--text-subtle);
@@ -970,5 +985,13 @@ pre {
   .footer-logo-large {
     max-height: 76px;
     max-width: min(152px, 45%);
+  }
+
+  .footer-logo-group .footer-logo-large {
+    max-width: 152px;
+  }
+
+  .footer-logo-caption {
+    font-size: 0.85rem;
   }
 }
