@@ -861,8 +861,8 @@ pre {
 }
 
 .footer-logo-large {
-  height: 105px;
-  width: auto;
+  max-height: 105px;
+  max-width: 210px;
   display: block;
   object-fit: contain;
 }
@@ -963,7 +963,12 @@ pre {
     font-size: 1.1rem;
   }
 
+  .footer-logos {
+    gap: 24px;
+  }
+
   .footer-logo-large {
-    height: 76px;
+    max-height: 76px;
+    max-width: min(152px, 45%);
   }
 }
